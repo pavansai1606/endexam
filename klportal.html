@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KL STUDENT PORTAL</title>
+
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #000000;
+      --box-bg: #f2f2f2;
+    }
+
+    /* Dark theme values */
+    .dark-theme {
+      --bg: #111111;
+      --text: #f5f5f5;
+      --box-bg: #1e1e1e;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    button {
+      padding: 10px 15px;
+      cursor: pointer;
+      border: none;
+      background: var(--text);
+      color: var(--bg);
+      border-radius: 4px;
+      margin-bottom: 20px;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .box {
+      padding: 15px;
+      background: var(--box-bg);
+      border-radius: 5px;
+      margin: 10px 0;
+      transition: background 0.3s;
+    }
+  </style>
+</head>
+<body>
+
+  <button id="toggleTheme">Toggle Theme</button>
+
+  <h1>Theme Demo</h1>
+
+  <div class="box">Component A — uses global theme</div>
+  <div class="box">Component B — uses global theme</div>
+  <div class="box">Component C — uses global theme</div>
+
+  <script>
+    
+    const savedTheme = localStorage.getItem("theme");
+
+    if (savedTheme === "dark") {
+      document.body.classList.add("dark-theme");
+    }
+
+    const toggleButton = document.getElementById("toggleTheme");
+
+    toggleButton.addEventListener("click", () => {
+      document.body.classList.toggle("dark-theme");
+
+     
+      const isDark = document.body.classList.contains("dark-theme");
+      localStorage.setItem("theme", isDark ? "dark" : "light");
+    });
+  </script>
+
+</body>
+</html>
